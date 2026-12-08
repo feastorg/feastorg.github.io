@@ -11,6 +11,25 @@ The format follows the spirit of Keep a Changelog, with entries grouped under
 
 ---
 
+## 2026-12-08
+
+### Added
+
+- `scripts/check_links.py` checks every internal link and image in the
+  built site, in CI and before each deploy. A broken link on this site's own
+  pages fails the build. One on an imported page is reported as a warning,
+  since its repository owns the fix.
+
+### Fixed
+
+- Imported docs link to files elsewhere in their repository (examples,
+  sources, schemas, files the import leaves out), which 404ed here.
+  `scripts/rewrite_repo_links.py` points those links at the file on GitHub
+  during the import. Broken internal targets on a full build fell from 139
+  to 12. The 12 are in protokit and ezo-driver and are broken on GitHub too.
+- The KNEEAD and KiCad-Simulation-Examples links on Developer Resources, and
+  the BREADS link in the archive, pointed at pages that do not exist.
+
 ## 2026-11-28
 
 ### Fixed

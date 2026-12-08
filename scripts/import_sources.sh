@@ -8,6 +8,7 @@
 #     * Shallow clone the repo with sparse-checkout limited to .subdir
 #     * Rsync the selected subtree into the local .mount path
 #       - Respects per-source "exclude" globs and per-repo ".indexignore"
+#     * Point links to files outside .subdir at GitHub (rewrite_repo_links.py)
 #     * Normalize front matter for Just the Docs via ensure_front_matter.py
 #       - Passes PROJECT_TITLE, REDIRECT_FROM (JSON), and NAV_ORDER env vars
 #
@@ -155,6 +156,10 @@ jq -c '.sources[]' "$MANIFEST" | while IFS= read -r row; do
   # Debug: list top-level imported Markdown files
   echo "Imported files in ${mount}:"
   find "${MOUNT_ABS}" -maxdepth 1 -type f -name '*.md' -printf '  %P\n' | sort || true
+
+  echo "::group::Point links outside ${sub} at GitHub"
+  python3 "${ROOT}/scripts/rewrite_repo_links.py" "$MOUNT_ABS" "$TMP_ABS" "$repo" "$ref" "$sub"
+  echo "::endgroup::"
 
   echo "::group::Normalize front matter for ${mount}"
   # Accept either "redirect_from" or legacy "redirects"
