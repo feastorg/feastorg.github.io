@@ -1,0 +1,13 @@
+{%- assign b = include.board -%}
+<a class="hw-card" href="{{ b.url }}" data-kind="{{ b.kind }}">
+  <span class="hw-card__img">
+    {%- if b.thumb %}<img loading="lazy" src="{{ b.thumb | relative_url }}" alt="{{ b.repo }}, top of the board">{% else %}<span class="hw-card__none">No render</span>{% endif -%}
+    <span class="hw-status hw-status--{{ b.status }}">{{ b.status }}</span>
+  </span>
+  <span class="hw-card__body">
+    <span class="hw-card__repo">{{ b.repo }}</span>
+    <strong class="hw-card__name">{{ b.name }}</strong>
+    {%- if b.summary %}<span class="hw-card__summary">{{ b.summary }}</span>{% endif %}
+    <span class="hw-card__facts">{{ b.kind | capitalize }} · {{ b.category }}{% if b.gen %} · G{{ b.gen }}{% endif %}{% if b.mcu %} · {{ b.mcu }}{% endif %}</span>
+  </span>
+</a>
