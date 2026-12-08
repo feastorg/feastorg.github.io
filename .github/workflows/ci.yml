@@ -19,8 +19,14 @@ jobs:
           cache-version: 0 # Increment this number if you need to re-download cached gems
       - name: Install import tooling
         run: sudo apt-get update && sudo apt-get install -y jq rsync
+      - name: Install Python script dependencies
+        run: pip install requests pyyaml pillow
       - name: Import remote repository docs
         run: bash scripts/import_sources.sh
+      - name: Generate hardware index
+        run: python3 scripts/generate_hardware_index.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Generate linked project stubs
         run: python3 scripts/generate_linked_redirects.py
       - name: Build with Jekyll

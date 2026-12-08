@@ -15,10 +15,20 @@ The format follows the spirit of Keep a Changelog, with entries grouped under
 
 ### Added
 
+- `/hardware/` lists every Slice, Loaf and Grain as a card with the board's
+  top render, status, category and generation, filtered by kind.
+- `scripts/generate_hardware_index.py` reads every public repo's `slice.yaml`,
+  `loaf.yaml` or `grain.yaml` into `_data/hardware.json`, and makes a thumbnail
+  from each board's `docs/assets/boards/board_top.png`.
 - `scripts/check_links.py` checks every internal link and image in the
   built site, in CI and before each deploy. A broken link on this site's own
   pages fails the build. One on an imported page is reported as a warning,
   since its repository owns the fix.
+
+### Changed
+
+- The CI build on pull requests runs the hardware generator, as the Pages
+  deploy does, so a pull request builds against current data.
 
 ### Fixed
 
@@ -29,6 +39,13 @@ The format follows the spirit of Keep a Changelog, with entries grouped under
   to 12. The 12 are in protokit and ezo-driver and are broken on GitHub too.
 - The KNEEAD and KiCad-Simulation-Examples links on Developer Resources, and
   the BREADS link in the archive, pointed at pages that do not exist.
+
+### Removed
+
+- The Slice, Loaf and Grain registries and their 11 category pages. Each of
+  their URLs redirects to `/hardware/`.
+- `scripts/generate_{slice,loaf,grain}_index.py` and the committed
+  `_data/slice-index.json` and `_data/loaf-index.json`.
 
 ## 2026-11-28
 
