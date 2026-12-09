@@ -32,6 +32,9 @@ The format follows the spirit of Keep a Changelog, with entries grouped under
 
 ### Fixed
 
+- Mermaid diagrams in imported docs are drawn, on a white panel in both
+  themes. Liquid no longer runs over imported pages, which had eaten the
+  `{{"..."}}` of mermaid decision nodes.
 - Imported docs link to files elsewhere in their repository (examples,
   sources, schemas, files the import leaves out), which 404ed here.
   `scripts/rewrite_repo_links.py` points those links at the file on GitHub
