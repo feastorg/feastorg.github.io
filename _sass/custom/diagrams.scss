@@ -1,0 +1,14 @@
+// ── Mermaid diagrams ─────────────────────────────────────────────────────────
+// Mermaid draws dark text and lines for a light page, so each diagram sits on
+// a white panel in both themes.
+
+.main-content pre:has(> code.language-mermaid) {
+  padding: 1rem;
+  border: 1px solid $border-color;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.main-content code.language-mermaid { background: transparent; }
+
+.main-content code.language-mermaid svg { max-width: 100%; height: auto; }

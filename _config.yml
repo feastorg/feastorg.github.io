@@ -44,6 +44,10 @@ search:
   rel_url: true
   button: false
 enable_copy_code_button: true
+
+# Draw ```mermaid code blocks as diagrams
+mermaid:
+  version: "11.17.2"
 heading_anchors: true
 nav_error_report: true
 aux_links:
@@ -95,11 +99,17 @@ defaults:
       path: "developer-resources/**"
     values:
       layout: "default"
+      # Imported docs are written for GitHub, not Liquid: `{{` in a mermaid
+      # hexagon or a C sample must reach the page as written.
+      render_with_liquid: false
       nav_exclude: false
   - scope:
       path: "projects/**"
     values:
       layout: "default"
+      # Imported docs are written for GitHub, not Liquid: `{{` in a mermaid
+      # hexagon or a C sample must reach the page as written.
+      render_with_liquid: false
       nav_exclude: false
 
 callouts_level: quiet # or loud
