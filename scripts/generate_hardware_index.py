@@ -13,12 +13,14 @@ Environment:
 Output:
     _data/hardware.json
     assets/thumbs/<repo>.webp   from the repo's docs/assets/boards/board_top.png
+    assets/boards/<repo>-top.webp and -bottom.webp, larger, for the board page
 """
 
 from __future__ import annotations
 
 import io
 import json
+import re
 import os
 import sys
 from datetime import datetime, timezone
@@ -36,7 +38,11 @@ API = "https://api.github.com"
 OUTPUT = Path("_data/hardware.json")
 THUMBS = Path("assets/thumbs")
 THUMB_PX = 480
-RENDER = "docs/assets/boards/board_top.png"
+BOARDS = Path("assets/boards")
+BOARD_PX = 900
+RENDER = "docs/assets/boards/board_{side}.png"
+KIBOT_INDEX = "docs/kibot/index.md"
+OUTPUT_LINK = re.compile(r"^- \[([^\]]+)\]\(\./([^)\s]+)\)", re.M)
 
 KIND_ORDER = ["slice", "loaf", "grain"]
 STATUS_ORDER = ["released", "built", "development", "prototype", "concept", "retired", "deprecated"]
@@ -83,35 +89,70 @@ def raw(s: requests.Session, repo: str, ref: str, path: str) -> requests.Respons
     return s.get(f"https://raw.githubusercontent.com/{ORG}/{repo}/{ref}/{path}", timeout=30)
 
 
-def docs_url(repo: str) -> str:
-    """The repo's docs site if it serves, otherwise the repo on GitHub."""
+def docs_site(repo: str) -> str | None:
+    """The repo's own Pages site, if it serves."""
     site = f"https://feastorg.github.io/{repo}/"
     try:
         if requests.head(site, allow_redirects=True, timeout=20).status_code == 200:
             return site
     except requests.RequestException:
         pass
-    return f"https://github.com/{ORG}/{repo}"
+    return None
 
 
-def thumbnail(s: requests.Session, repo: str, ref: str) -> str | None:
-    r = raw(s, repo, ref, RENDER)
-    if r.status_code != 200:
-        return None
-    try:
-        im = Image.open(io.BytesIO(r.content)).convert("RGBA")
-    except OSError as e:
-        print(f"  WARN {repo}: unreadable render ({e})", flush=True)
-        return None
-    im.thumbnail((THUMB_PX, THUMB_PX))
-    out = THUMBS / f"{repo}.webp"
+def save_webp(im: Image.Image, px: int, out: Path) -> str:
+    im = im.copy()
+    im.thumbnail((px, px))
     im.save(out, "WEBP", quality=82)
     return f"/{out.as_posix()}"
 
 
-def entry(kind: str, repo: dict, m: dict, thumb: str | None) -> dict:
+def renders(s: requests.Session, repo: str, ref: str) -> dict:
+    """Thumbnail and board-page renders from the board's CI images."""
+    out = {"thumb": None, "render_top": None, "render_bottom": None}
+    for side in ("top", "bottom"):
+        r = raw(s, repo, ref, RENDER.format(side=side))
+        if r.status_code != 200:
+            continue
+        try:
+            im = Image.open(io.BytesIO(r.content)).convert("RGBA")
+        except OSError as e:
+            print(f"  WARN {repo}: unreadable {side} render ({e})", flush=True)
+            continue
+        out[f"render_{side}"] = save_webp(im, BOARD_PX, BOARDS / f"{repo}-{side}.webp")
+        if side == "top":
+            out["thumb"] = save_webp(im, THUMB_PX, THUMBS / f"{repo}.webp")
+    return out
+
+
+def outputs(s: requests.Session, repo: str, ref: str, site: str | None) -> list[dict]:
+    """The KiBot outputs a board publishes, from the index its CI commits."""
+    if not site:
+        return []
+    r = raw(s, repo, ref, KIBOT_INDEX)
+    if r.status_code != 200:
+        return []
+    return [{"file": f, "url": f"{site}kibot/{f}"} for _, f in OUTPUT_LINK.findall(r.text)]
+
+
+def case_parts(site: str | None) -> list[dict]:
+    """The printed case's parts, when the board's site publishes one."""
+    if not site:
+        return []
+    try:
+        r = requests.get(f"{site}case/case.json", timeout=20)
+        if r.status_code != 200:
+            return []
+        return [{"part": p, "url": f"{site}case/{p}.stl"} for p in (r.json().get("case") or [])]
+    except (requests.RequestException, ValueError):
+        return []
+
+
+def entry(s: requests.Session, kind: str, repo: dict, m: dict) -> dict:
     hw = m.get("hardware") or {}
     pcb = hw.get("pcb") or {}
+    ref = repo["default_branch"]
+    site = docs_site(repo["name"])
     return {
         "repo": repo["name"],
         "kind": kind,
@@ -127,11 +168,15 @@ def entry(kind: str, repo: dict, m: dict, thumb: str | None) -> dict:
         "pcb_layers": pcb.get("layers"),
         "pcb_size": pcb.get("dimensions"),
         "tags": (m.get("metadata") or {}).get("tags") or [],
+        "address": ((m.get("interfaces") or {}).get("host") or {}).get("address_default"),
         "schema_version": m.get("schema_version"),
         "archived": repo.get("archived", False),
         "pushed": (repo.get("pushed_at") or "")[:10] or None,
-        "thumb": thumb,
-        "url": docs_url(repo["name"]),
+        **renders(s, repo["name"], ref),
+        "outputs": outputs(s, repo["name"], ref, site),
+        "case": case_parts(site),
+        "site": site,
+        "url": f"/hardware/{repo['name']}/",
         "github": repo["html_url"],
     }
 
@@ -143,6 +188,7 @@ def rank(order: list[str], value: str | None) -> int:
 def main() -> None:
     s = session()
     THUMBS.mkdir(parents=True, exist_ok=True)
+    BOARDS.mkdir(parents=True, exist_ok=True)
     repos = list_repos(s)
     print(f"Checking {len(repos)} public repos in {ORG}...", flush=True)
 
@@ -159,7 +205,7 @@ def main() -> None:
             except yaml.YAMLError as e:
                 print(f"  WARN {repo['name']}: {filename} does not parse ({e})", flush=True)
                 continue
-            boards.append(entry(kind, repo, manifest, thumbnail(s, repo["name"], ref)))
+            boards.append(entry(s, kind, repo, manifest))
             print(f"  {kind:5} {repo['name']}", flush=True)
 
     boards.sort(key=lambda b: (rank(KIND_ORDER, b["kind"]), rank(CATEGORY_ORDER, b["category"]),
