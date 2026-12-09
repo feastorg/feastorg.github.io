@@ -7,7 +7,7 @@ This script is idempotent. It:
      - layout: "default"
      - title: PROJECT_TITLE (forced)
      - has_children: true
-     - no parent/grand_parent (hub must not be a child)
+     - parent: PARENT when set (a top-level section), else no parent
      - optional redirect_from entries merged from the REDIRECT_FROM env var
        (JSON array or string), for use with jekyll-redirect-from.
   2) Walks all Markdown files under <root> and ensures minimal front matter:
@@ -26,6 +26,7 @@ argv[1]            : Path to the imported project root (mount directory)
 Env.PROJECT_TITLE  : Optional project display name (defaults to directory name)
 Env.REDIRECT_FROM  : Optional JSON array or string for redirect_from on hub
 Env.NAV_ORDER      : Optional integer for nav_order on hub
+Env.PARENT         : Optional title of the section page the hub sits under
 
 Outputs
 -------
@@ -156,8 +157,12 @@ def ensure_hub_index(
     fm["layout"] = fm.get("layout") or "default"
     fm["title"] = project_title
     fm["has_children"] = True
-    fm.pop("parent", None)
     fm.pop("grand_parent", None)
+    parent = os.environ.get("PARENT", "").strip()
+    if parent:
+        fm["parent"] = parent
+    else:
+        fm.pop("parent", None)
 
     # Set nav_order if provided
     if nav_order_env and nav_order_env.strip():

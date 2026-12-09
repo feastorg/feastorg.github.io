@@ -2,8 +2,8 @@
 layout: page
 title: Usage
 permalink: /usage/
-nav_order: 5
 has_children: true
+nav_order: 9
 ---
 
 This section provides comprehensive guidance for using FEAST systems in real-world applications, from initial planning through deployment and maintenance.

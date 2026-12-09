@@ -2,8 +2,8 @@
 layout: page
 title: Getting Started
 permalink: /getting-started/
-nav_order: 4
 has_children: true
+nav_order: 8
 ---
 
 Welcome to FEAST (Flexible and Expandable Automation System Technology)! This section will help you understand the fundamental concepts and get you started with your first automation system.

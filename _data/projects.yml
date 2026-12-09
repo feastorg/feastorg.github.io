@@ -1,0 +1,52 @@
+# Software and design-tool projects, listed on the home page and on the
+# Firmware & software and Design tools pages. `url` is the project's page on
+# this site where it has one, otherwise its own site or repository.
+
+software:
+  - name: CRUMBS
+    url: /projects/crumbs/
+    summary: Small portable C protocol for controller and peripheral I²C messaging.
+  - name: CRUMBS Contracts
+    url: /projects/bread-crumbs-contracts/
+    summary: The CRUMBS messages each Slice implements.
+  - name: bread-slice-core
+    url: https://github.com/feastorg/bread-slice-core
+    summary: "Shared Slice firmware: status LED, e-stop sampling, watchdog latch, strict parsing."
+  - name: linux-wire
+    url: /projects/linux-wire/
+    summary: Linux-native I²C library that mirrors Arduino's Wire API.
+  - name: EZO Driver
+    url: /projects/ezo-driver/
+    summary: Library for Atlas Scientific EZO devices.
+  - name: dcmotorservo
+    url: https://github.com/feastorg/dcmotorservo
+    summary: Arduino library for DC motors with rotary encoders.
+  - name: lmd18200
+    url: https://github.com/feastorg/lmd18200
+    summary: Arduino library for the TI LMD18200 motor driver.
+  - name: l298n
+    url: https://github.com/feastorg/l298n
+    summary: Arduino library for DC motors and steppers on the L298N driver.
+
+tools:
+  - name: KiCad Master Lib
+    url: /developer-resources/kicad-master-lib/
+    summary: Symbols, footprints, 3D models and design blocks for KiCad.
+  - name: pkidl
+    url: https://github.com/feastorg/pkidl
+    summary: Design the physical layer of a circuit board in code.
+  - name: protokit
+    url: /projects/protokit/
+    summary: Protoboards, stripboards and expansion boards with routed footprints.
+  - name: nano-dev-boards
+    url: /projects/nano-dev-boards/
+    summary: Nano-format MCU development boards.
+  - name: bread-mechanical
+    url: /projects/bread-mechanical/
+    summary: Printed Slice cases, Loaf mounts and other mechanical parts.
+  - name: KNEEAD
+    url: https://feastorg.github.io/KNEEAD/
+    summary: Design conventions, review checklists and hardware patterns.
+  - name: KiCad-Simulation-Examples
+    url: https://feastorg.github.io/KiCad-Simulation-Examples/
+    summary: KiCad schematics ready to simulate, with their SPICE models.

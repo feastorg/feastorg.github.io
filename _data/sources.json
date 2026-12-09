@@ -6,8 +6,9 @@
             "repo": "feastorg/bread-infra",
             "ref": "main",
             "subdir": "spec",
+            "parent": "Standard",
             "mount": "projects/bread-infra",
-            "nav_order": 4,
+            "nav_order": 1,
             "redirect_from": [
                 "/breads/",
                 "/breads",
@@ -21,11 +22,26 @@
             ]
         },
         {
+            "name": "bread-rfcs",
+            "title": "RFCs",
+            "repo": "feastorg/bread-infra",
+            "ref": "main",
+            "subdir": "rfcs",
+            "mount": "projects/bread-rfcs",
+            "parent": "Standard",
+            "nav_order": 2,
+            "redirect_from": [],
+            "exclude": [
+                "**/figures/src/**"
+            ]
+        },
+        {
             "name": "crumbs",
             "title": "CRUMBS",
             "repo": "feastorg/CRUMBS",
             "ref": "main",
             "subdir": "docs",
+            "parent": "Firmware & software",
             "mount": "projects/crumbs",
             "nav_order": 5,
             "redirect_from": [
@@ -43,6 +59,7 @@
             "repo": "feastorg/bread-crumbs-contracts",
             "ref": "main",
             "subdir": "docs",
+            "parent": "Firmware & software",
             "mount": "projects/bread-crumbs-contracts",
             "nav_order": 6,
             "redirect_from": [
@@ -60,6 +77,7 @@
             "repo": "feastorg/linux-wire",
             "ref": "main",
             "subdir": "docs",
+            "parent": "Firmware & software",
             "mount": "projects/linux-wire",
             "nav_order": 7,
             "redirect_from": [
@@ -77,6 +95,7 @@
             "repo": "feastorg/KiCad-Master-Lib",
             "ref": "main",
             "subdir": "docs",
+            "parent": "Design tools",
             "mount": "developer-resources/kicad-master-lib",
             "nav_order": 8,
             "redirect_from": [
@@ -94,6 +113,7 @@
             "repo": "feastorg/protokit",
             "ref": "main",
             "subdir": "docs",
+            "parent": "Design tools",
             "mount": "projects/protokit",
             "nav_order": 10,
             "redirect_from": [
@@ -111,6 +131,7 @@
             "repo": "feastorg/nano-dev-boards",
             "ref": "main",
             "subdir": "docs",
+            "parent": "Design tools",
             "mount": "projects/nano-dev-boards",
             "nav_order": 11,
             "redirect_from": [
@@ -128,6 +149,7 @@
             "repo": "feastorg/ezo-driver",
             "ref": "main",
             "subdir": "docs",
+            "parent": "Firmware & software",
             "mount": "projects/ezo-driver",
             "nav_order": 12,
             "redirect_from": [
@@ -148,6 +170,7 @@
             "repo": "feastorg/bread-mechanical",
             "ref": "main",
             "subdir": "docs",
+            "parent": "Design tools",
             "mount": "projects/bread-mechanical",
             "nav_order": 13,
             "redirect_from": [

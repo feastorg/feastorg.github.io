@@ -42,7 +42,7 @@ search:
   # Allow hyphenated terms (e.g., KiCad-Master-Lib)
   tokenizer_separator: /[\s/]+/
   rel_url: true
-  button: true
+  button: false
 enable_copy_code_button: true
 
 # Draw ```mermaid code blocks as diagrams
@@ -102,7 +102,6 @@ defaults:
       # Imported docs are written for GitHub, not Liquid: `{{` in a mermaid
       # hexagon or a C sample must reach the page as written.
       render_with_liquid: false
-      parent: "Developer Resources"
       nav_exclude: false
   - scope:
       path: "projects/**"
@@ -111,7 +110,6 @@ defaults:
       # Imported docs are written for GitHub, not Liquid: `{{` in a mermaid
       # hexagon or a C sample must reach the page as written.
       render_with_liquid: false
-      parent: "Projects"
       nav_exclude: false
 
 callouts_level: quiet # or loud

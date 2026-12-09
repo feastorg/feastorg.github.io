@@ -1,0 +1,9 @@
+<ul class="project-list">
+{%- for p in include.projects %}
+  {%- if p.url contains '://' %}
+  <li><a class="external" href="{{ p.url }}">{{ p.name }}</a><span>{{ p.summary }}</span></li>
+  {%- else %}
+  <li><a href="{{ p.url | relative_url }}">{{ p.name }}</a><span>{{ p.summary }}</span></li>
+  {%- endif %}
+{%- endfor %}
+</ul>

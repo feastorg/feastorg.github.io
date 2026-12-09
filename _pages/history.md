@@ -2,8 +2,8 @@
 layout: page
 title: History
 permalink: /history/
-parent: About
 nav_order: 1
+nav_exclude: true
 ---
 
 # History: BREAD

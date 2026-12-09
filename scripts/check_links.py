@@ -34,9 +34,13 @@ def resolves(site: Path, page: Path, path: str) -> bool:
 def main() -> int:
     site = Path(sys.argv[1] if len(sys.argv) > 1 else "_site").resolve()
     mounts = [s["mount"].strip("/") + "/" for s in json.loads(Path("_data/sources.json").read_text())["sources"]]
+    pages = sorted(site.rglob("*.html"))
+    if not pages:
+        print(f"::error title=No site::{site} has no HTML pages; build the site first.")
+        return 1
     broken: dict[str, list[str]] = defaultdict(list)
     total = 0
-    for page in sorted(site.rglob("*.html")):
+    for page in pages:
         for url in ATTR.findall(page.read_text(encoding="utf-8", errors="replace")):
             parts = urlsplit(url)
             if parts.scheme or parts.netloc or url.startswith(SKIP):
