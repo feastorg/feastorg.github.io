@@ -167,7 +167,7 @@ jq -c '.sources[]' "$MANIFEST" | while IFS= read -r row; do
   redirect_from_json="$(jq -c '.redirect_from? // .redirects? // []' <<<"$row")"
   nav_order="$(jq -r '.nav_order? // ""' <<<"$row")"
   parent="$(jq -r '.parent? // ""' <<<"$row")"
-  PROJECT_TITLE="$title" REDIRECT_FROM="$redirect_from_json" NAV_ORDER="$nav_order" PARENT="$parent" \
+  PROJECT_TITLE="$title" REDIRECT_FROM="$redirect_from_json" NAV_ORDER="$nav_order" PARENT="$parent" MOUNT="$mount" \
     python3 "${ROOT}/scripts/ensure_front_matter.py" "$MOUNT_ABS"
   echo "::endgroup::"
 done

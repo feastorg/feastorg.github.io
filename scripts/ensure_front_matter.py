@@ -27,6 +27,8 @@ Env.PROJECT_TITLE  : Optional project display name (defaults to directory name)
 Env.REDIRECT_FROM  : Optional JSON array or string for redirect_from on hub
 Env.NAV_ORDER      : Optional integer for nav_order on hub
 Env.PARENT         : Optional title of the section page the hub sits under
+Env.MOUNT          : The mount path, for the permalink of a README.md used as a
+                     folder's page
 
 Outputs
 -------
@@ -137,6 +139,30 @@ def _normalize_redirect_from(
     return sorted(out)
 
 
+def section_page(directory: Path) -> Path:
+    """A folder's own page: index.md, else README.md, else index.md to create.
+
+    Docs written for GitHub open a folder with README.md. Using it as the
+    folder's page keeps its content there instead of beside an empty index.
+    """
+    index = directory / "index.md"
+    if index.exists():
+        return index
+    for readme in directory.glob("*.md"):
+        if readme.name.lower() == "readme.md":
+            return readme
+    return index
+
+
+def readme_permalink(page: Path, root: Path) -> str | None:
+    """Pin a README.md used as a folder's page to that folder's URL."""
+    mount = os.environ.get("MOUNT", "").strip("/")
+    if page.name.lower() != "readme.md" or not mount:
+        return None
+    rel = page.parent.relative_to(root).as_posix()
+    return "/" + "/".join(x for x in (mount, rel) if x and x != ".") + "/"
+
+
 def ensure_hub_index(
     root: Path, project_title: str, redirect_from_env: str, nav_order_env: str
 ) -> Path:
@@ -147,7 +173,7 @@ def ensure_hub_index(
     from REDIRECT_FROM env to support legacy slugs via jekyll-redirect-from.
     Sets nav_order if provided in NAV_ORDER env.
     """
-    hub = root / "index.md"
+    hub = section_page(root)
     if hub.exists():
         txt = hub.read_text(encoding="utf-8", errors="ignore")
         fm, body = split_front_matter(txt)
@@ -158,6 +184,9 @@ def ensure_hub_index(
     fm["title"] = project_title
     fm["has_children"] = True
     fm.pop("grand_parent", None)
+    if permalink := readme_permalink(hub, root):
+        fm["permalink"] = permalink
+        fm["nav_exclude"] = False
     parent = os.environ.get("PARENT", "").strip()
     if parent:
         fm["parent"] = parent
@@ -192,7 +221,7 @@ def ensure_section_index(
 
     Ensures the section acts as a parent page under the hub.
     """
-    sec_index = section_dir / "index.md"
+    sec_index = section_page(section_dir)
     if sec_index.exists():
         txt = sec_index.read_text(encoding="utf-8", errors="ignore")
         s_fm, s_body = split_front_matter(txt)
@@ -203,6 +232,9 @@ def ensure_section_index(
     s_fm["title"] = section_title
     s_fm["has_children"] = True
     s_fm["parent"] = project_title
+    if permalink := readme_permalink(sec_index, section_dir.parent):
+        s_fm["permalink"] = permalink
+        s_fm["nav_exclude"] = False
 
     sec_index.write_text(dump_front_matter(s_fm, s_body), encoding="utf-8")
 
@@ -236,7 +268,9 @@ def process_page(root: Path, hub: Path, project_title: str, page_path: Path) -> 
         section_title = section_slug.replace("_", " ").replace("-", " ").title()
         ensure_section_index(root / section_slug, project_title, section_title)
 
-        if page_path.name == "index.md":
+        if page_path.parent == root / section_slug and page_path.samefile(
+            section_page(root / section_slug)
+        ):
             # ensure_section_index already wrote the correct front matter;
             # do not overwrite it with the stale fm dict.
             return
