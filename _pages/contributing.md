@@ -2,7 +2,7 @@
 layout: page
 title: Contributing
 permalink: /contributing/
-nav_order: 11
+nav_order: 10
 ---
 
 ## Contributing to FEAST
@@ -42,7 +42,7 @@ Familiarize yourself with the project to understand how FEAST components work to
 
 - Visit our [GitHub organization](https://github.com/feastorg)
 - Participate in project discussions
-- Follow our [Developer Resources](/developer-resources/) for tools and guidelines
+- Follow our [Design tools](/design-tools/) for tools and guidelines
 
 ### 3. Choose Your Contribution Area
 

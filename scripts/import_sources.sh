@@ -23,6 +23,7 @@
 #     - exclude[]       : optional rsync exclude patterns
 #     - redirect_from[] : optional legacy slugs (or "redirects[]" for bw-compat)
 #     - nav_order       : optional integer for navigation ordering
+#     - parent          : optional title of the site section to nest under
 #
 # Requirements: bash, git, jq, rsync
 # Safe defaults: set -euo pipefail, strict quoting, basic path sanitization.
@@ -165,7 +166,8 @@ jq -c '.sources[]' "$MANIFEST" | while IFS= read -r row; do
   # Accept either "redirect_from" or legacy "redirects"
   redirect_from_json="$(jq -c '.redirect_from? // .redirects? // []' <<<"$row")"
   nav_order="$(jq -r '.nav_order? // ""' <<<"$row")"
-  PROJECT_TITLE="$title" REDIRECT_FROM="$redirect_from_json" NAV_ORDER="$nav_order" \
+  parent="$(jq -r '.parent? // ""' <<<"$row")"
+  PROJECT_TITLE="$title" REDIRECT_FROM="$redirect_from_json" NAV_ORDER="$nav_order" PARENT="$parent" \
     python3 "${ROOT}/scripts/ensure_front_matter.py" "$MOUNT_ABS"
   echo "::endgroup::"
 done

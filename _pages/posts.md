@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Posts
 permalink: /posts/
-nav_order: 3
+title: News
+nav_order: 6
 ---
 
 Below are our posts and announcements.

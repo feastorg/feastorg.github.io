@@ -42,7 +42,7 @@ search:
   # Allow hyphenated terms (e.g., KiCad-Master-Lib)
   tokenizer_separator: /[\s/]+/
   rel_url: true
-  button: true
+  button: false
 enable_copy_code_button: true
 heading_anchors: true
 nav_error_report: true
@@ -95,13 +95,11 @@ defaults:
       path: "developer-resources/**"
     values:
       layout: "default"
-      parent: "Developer Resources"
       nav_exclude: false
   - scope:
       path: "projects/**"
     values:
       layout: "default"
-      parent: "Projects"
       nav_exclude: false
 
 callouts_level: quiet # or loud

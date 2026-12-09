@@ -1,46 +1,91 @@
 ---
-layout: home
+layout: default
 title: Home
 nav_order: 1
-description: "FEAST is an open-source industrial automation framework that combines hardware, firmware, middleware, and software into a unified, scalable system for modern automation needs."
+description: "FEAST is an open framework of hardware, firmware and software for modular automation, built around BREAD: Slices on a shared bus."
+redirect_from:
+  - /projects/
 ---
 
-<!-- DO NOT APPLY AUTO FORMATTING THIS DOCUMENT AS IT RUINS THE JTD ELEMENTS -->
+{%- assign hw = site.data.hardware -%}
+{%- assign boards = hw.boards | default: empty -%}
+{%- assign slices = boards | where: "kind", "slice" -%}
+{%- assign loaves = boards | where: "kind", "loaf" -%}
+{%- assign grains = boards | where: "kind", "grain" -%}
 
-# Flexible and Expandable Automation System Technology
-{: .fs-9 }
-
-FEAST is an open-source framework designed to democratize industrial automation through modular, interoperable components that scale from simple sensors to complex manufacturing systems.
-{: .fs-6 .fw-300 }
-
-[Get Started](/getting-started/){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
-[Explore Projects](/projects/){: .btn .btn-blue .fs-5 .mb-4 .mb-md-0 }
-[View on GitHub][feastorg Github]{: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
-
----
+<section class="home-hero">
+  <h1>Modular open hardware for automation</h1>
+  <p>FEAST is an open framework of hardware, firmware and software. Its core is
+  BREAD: capability boards called Slices plug into a backplane called a Loaf and
+  share one bus, so a device grows one board at a time.</p>
+  <p class="home-hero__actions">
+    <a class="btn btn-primary" href="{{ '/hardware/' | relative_url }}">Browse {{ boards.size }} boards</a>
+    <a class="btn" href="{{ '/standard/' | relative_url }}">Read the standard</a>
+  </p>
+  {%- assign hero = "Slice_DCMT,Slice_THRM_31856,Slice_RLAY,Slice_AQDO,Slice_SOLR" | split: "," %}
+  <figure class="home-stack">
+    <div class="home-stack__boards">
+    {%- for r in hero %}{% assign b = boards | where: "repo", r | first %}{% if b.thumb %}
+      <a href="{{ b.url }}" title="{{ b.name }}"><img src="{{ b.thumb | relative_url }}" alt="{{ b.name }} ({{ b.repo }}), top of the board"></a>
+    {%- endif %}{% endfor %}
+    </div>
+    <div class="home-stack__loaf"><span>Loaf · backplane</span><span>Slice bus · 10-pin</span><span>CRUMBS messages</span></div>
+    <figcaption>{% for r in hero %}{% assign b = boards | where: "repo", r | first %}{{ b.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}: five Slices as their own CI renders them, drawn on one Loaf.</figcaption>
+  </figure>
+</section>
 
 {: .warning }
-> This project is in an early stage and under active development. Specifications, APIs, hardware implementations, software libraries, documentation, and any other content may change at any time.
+FEAST is in early development. Specifications, hardware, firmware and documentation may change at any time.
 
----
+## A BREAD is built from three kinds of part
 
-## What is FEAST?
+<div class="home-kinds">
+  <a href="{{ '/hardware/' | relative_url }}#slice"><strong>Slices <span>{{ slices.size }}</span></strong>Capability modules: sensing, actuation, power, interface. Each is one board with its own firmware, docs and CI.</a>
+  <a href="{{ '/hardware/' | relative_url }}#loaf"><strong>Loaves <span>{{ loaves.size }}</span></strong>Backplanes and controllers that hold Slices and carry power and the bus between them.</a>
+  <a href="{{ '/hardware/' | relative_url }}#grain"><strong>Grains <span>{{ grains.size }}</span></strong>Shields, cards and adapters used in or beside a BREAD.</a>
+</div>
 
-FEAST provides a comprehensive ecosystem for industrial automation that bridges the gap between DIY maker projects and enterprise-grade systems. Our framework consists of four interconnected domains:
+## Some of the Slices
 
----
+{%- assign featured = "actuation,sensing,power,interface" | split: "," %}
+<div class="hw-grid">
+{%- for cat in featured %}{% assign in_cat = slices | where: "category", cat %}{% for b in in_cat limit: 2 %}{% include hardware_card.html board=b %}{% endfor %}{% endfor %}
+</div>
 
-## Why Choose FEAST?
+[All {{ boards.size }} boards]({{ '/hardware/' | relative_url }})
 
-**🔧 Modular Design** - Mix and match components to fit your specific needs  
-**📈 Scalable Architecture** - Grow from prototype to production seamlessly  
-**🌐 Open Source** - Community-driven development with transparent standards  
-**🛠️ Developer Friendly** - Comprehensive tools and resources for rapid development
+<div class="home-columns">
+<div markdown="1">
 
----
+## Firmware & software
 
-## Get Involved
+What runs on a Slice and what talks to it.
 
-Ready to join the FEAST community? Check out the [Contributing](/contributing/) page to learn how you can participate in shaping the future of scientific and industrial automation. This is an active research and development project, and contribution may take many forms so please reach out if you are interested in helping!
+{% include project_list.html projects=site.data.projects.software %}
 
-[feastorg Github]: https://github.com/feastorg
+</div>
+<div markdown="1">
+
+## Design tools
+
+Libraries and kits the boards are made with.
+
+{% include project_list.html projects=site.data.projects.tools %}
+
+</div>
+</div>
+
+## The BREADS standard
+
+How compatible parts fit together mechanically, electrically and logically.
+Start with the [specifications]({{ '/projects/bread-infra/' | relative_url }}),
+or read the [RFCs]({{ '/projects/bread-rfcs/' | relative_url }}) for what is
+being proposed. RFC 0001, Slice Interface 2, is a draft.
+
+## News
+
+<ul class="home-news">
+{%- for post in site.posts limit: 4 %}
+  <li><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+{%- endfor %}
+</ul>

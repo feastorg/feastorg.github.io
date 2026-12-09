@@ -24,11 +24,24 @@ The format follows the spirit of Keep a Changelog, with entries grouped under
   built site, in CI and before each deploy. A broken link on this site's own
   pages fails the build. One on an imported page is reported as a warning,
   since its repository owns the fix.
+- A new home page: board renders on a Loaf, the three kinds of part with
+  counts from the hardware index, recently updated boards, the software and
+  design tools, the standard and news.
+- Firmware & software, Standard and Design tools pages, listing projects from
+  `_data/projects.yml`. RFC 0001 is imported from bread-infra's `rfcs/` and
+  shown under Standard as a draft.
+- `parent` in `_data/sources.json` nests an imported project under a section.
 
 ### Changed
 
 - The CI build on pull requests runs the hardware generator, as the Pages
   deploy does, so a pull request builds against current data.
+- The navigation starts with Hardware, Firmware & software, Standard, Design
+  tools and News. Projects and Developer Resources are gone: `/projects/`
+  redirects to the home page and `/developer-resources/` to `/design-tools/`.
+  History, Site Architecture and Archive moved to the footer.
+- `/hardware/#slice`, `#loaf` and `#grain` open the registry filtered, and
+  cards mark only boards that are not in development.
 
 ### Fixed
 
@@ -39,6 +52,9 @@ The format follows the spirit of Keep a Changelog, with entries grouped under
   to 12. The 12 are in protokit and ezo-driver and are broken on GitHub too.
 - The KNEEAD and KiCad-Simulation-Examples links on Developer Resources, and
   the BREADS link in the archive, pointed at pages that do not exist.
+- The home page's "What is FEAST?" section ended mid-sentence, and its list
+  and the linked-project titles used emoji that some fonts show as boxes.
+- The footer's copyright line measured 2.2:1 against the dark theme.
 
 ### Removed
 
