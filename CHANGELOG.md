@@ -45,6 +45,9 @@ The format follows the spirit of Keep a Changelog, with entries grouped under
 
 ### Changed
 
+- The hardware index reads a board's renders, KiBot outputs and case from the
+  `outputs.json` its Pages site publishes from bread-infra v1.12.0 on, and
+  falls back to the files a board on an earlier release commits.
 - The CI build on pull requests runs the hardware generator, as the Pages
   deploy does, so a pull request builds against current data.
 - The navigation starts with Hardware, Firmware & software, Standard, Design

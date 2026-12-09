@@ -107,11 +107,27 @@ def save_webp(im: Image.Image, px: int, out: Path) -> str:
     return f"/{out.as_posix()}"
 
 
-def renders(s: requests.Session, repo: str, ref: str) -> dict:
-    """Thumbnail and board-page renders from the board's CI images."""
+def site_manifest(site: str | None) -> dict | None:
+    """outputs.json, which a board's Pages site publishes from bread-infra v1.12.0 on."""
+    if not site:
+        return None
+    try:
+        r = requests.get(f"{site}outputs.json", timeout=20)
+        return r.json() if r.status_code == 200 else None
+    except (requests.RequestException, ValueError):
+        return None
+
+
+def renders(s: requests.Session, repo: str, ref: str, site: str | None, manifest: dict | None) -> dict:
+    """Thumbnail and board-page renders from the board's CI images: on its site, or committed to its repo."""
     out = {"thumb": None, "render_top": None, "render_bottom": None}
+    published = set((manifest or {}).get("renders") or [])
     for side in ("top", "bottom"):
-        r = raw(s, repo, ref, RENDER.format(side=side))
+        name = f"renders/board_{side}.png"
+        if site and name in published:
+            r = requests.get(f"{site}{name}", timeout=30)
+        else:
+            r = raw(s, repo, ref, RENDER.format(side=side))
         if r.status_code != 200:
             continue
         try:
@@ -125,20 +141,24 @@ def renders(s: requests.Session, repo: str, ref: str) -> dict:
     return out
 
 
-def outputs(s: requests.Session, repo: str, ref: str, site: str | None) -> list[dict]:
-    """The KiBot outputs a board publishes, from the index its CI commits."""
+def outputs(s: requests.Session, repo: str, ref: str, site: str | None, manifest: dict | None) -> list[dict]:
+    """The KiBot outputs a board publishes: from its outputs.json, or the index its CI used to commit."""
     if not site:
         return []
+    if manifest is not None:
+        return [{"file": p.rsplit("/", 1)[-1], "url": f"{site}{p}"} for p in manifest.get("outputs") or []]
     r = raw(s, repo, ref, KIBOT_INDEX)
     if r.status_code != 200:
         return []
     return [{"file": f, "url": f"{site}kibot/{f}"} for _, f in OUTPUT_LINK.findall(r.text)]
 
 
-def case_parts(site: str | None) -> list[dict]:
+def case_parts(site: str | None, manifest: dict | None) -> list[dict]:
     """The printed case's parts, when the board's site publishes one."""
     if not site:
         return []
+    if manifest is not None:
+        return [{"part": p, "url": f"{site}case/{p}.stl"} for p in manifest.get("case") or []]
     try:
         r = requests.get(f"{site}case/case.json", timeout=20)
         if r.status_code != 200:
@@ -153,6 +173,7 @@ def entry(s: requests.Session, kind: str, repo: dict, m: dict) -> dict:
     pcb = hw.get("pcb") or {}
     ref = repo["default_branch"]
     site = docs_site(repo["name"])
+    manifest = site_manifest(site)
     return {
         "repo": repo["name"],
         "kind": kind,
@@ -172,9 +193,9 @@ def entry(s: requests.Session, kind: str, repo: dict, m: dict) -> dict:
         "schema_version": m.get("schema_version"),
         "archived": repo.get("archived", False),
         "pushed": (repo.get("pushed_at") or "")[:10] or None,
-        **renders(s, repo["name"], ref),
-        "outputs": outputs(s, repo["name"], ref, site),
-        "case": case_parts(site),
+        **renders(s, repo["name"], ref, site, manifest),
+        "outputs": outputs(s, repo["name"], ref, site, manifest),
+        "case": case_parts(site, manifest),
         "site": site,
         "url": f"/hardware/{repo['name']}/",
         "github": repo["html_url"],
