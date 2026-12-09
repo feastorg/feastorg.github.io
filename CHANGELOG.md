@@ -45,6 +45,10 @@ The format follows the spirit of Keep a Changelog, with entries grouped under
 
 ### Fixed
 
+- Imported docs link to this site's own page instead of GitHub when the
+  target is in another import, such as an RFC linking a bread-infra
+  specification (`scripts/link_imports.py`). A folder that has a README but
+  no index uses the README as its page, so RFC 0001 is listed once.
 - Mermaid diagrams in imported docs are drawn, on a white panel in both
   themes. Liquid no longer runs over imported pages, which had eaten the
   `{{"..."}}` of mermaid decision nodes.
