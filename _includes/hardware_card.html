@@ -1,5 +1,5 @@
 {%- assign b = include.board -%}
-<a class="hw-card" href="{{ b.url }}" data-kind="{{ b.kind }}">
+<a class="hw-card" href="{{ b.url | relative_url }}" data-kind="{{ b.kind }}">
   <span class="hw-card__img">
     {%- if b.thumb %}<img loading="lazy" src="{{ b.thumb | relative_url }}" alt="{{ b.repo }}, top of the board">{% else %}<span class="hw-card__none">No render</span>{% endif -%}
     {%- if b.status != "development" %}<span class="hw-status hw-status--{{ b.status }}">{{ b.status }}</span>{% endif %}

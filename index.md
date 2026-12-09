@@ -26,7 +26,7 @@ redirect_from:
   <figure class="home-stack">
     <div class="home-stack__boards">
     {%- for r in hero %}{% assign b = boards | where: "repo", r | first %}{% if b.thumb %}
-      <a href="{{ b.url }}" title="{{ b.name }}"><img src="{{ b.thumb | relative_url }}" alt="{{ b.name }} ({{ b.repo }}), top of the board"></a>
+      <a href="{{ b.url | relative_url }}" title="{{ b.name }}"><img src="{{ b.thumb | relative_url }}" alt="{{ b.name }} ({{ b.repo }}), top of the board"></a>
     {%- endif %}{% endfor %}
     </div>
     <div class="home-stack__loaf"><span>Loaf · backplane</span><span>Slice bus · 10-pin</span><span>CRUMBS messages</span></div>
