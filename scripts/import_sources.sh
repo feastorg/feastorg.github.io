@@ -10,6 +10,7 @@
 #       - Respects per-source "exclude" globs and per-repo ".indexignore"
 #     * Point links to files outside .subdir at GitHub (rewrite_repo_links.py)
 #     * Normalize front matter for Just the Docs via ensure_front_matter.py
+# - Then, once: point GitHub links at pages this site has (link_imports.py)
 #       - Passes PROJECT_TITLE, REDIRECT_FROM (JSON), and NAV_ORDER env vars
 #
 # Inputs:
@@ -167,8 +168,11 @@ jq -c '.sources[]' "$MANIFEST" | while IFS= read -r row; do
   redirect_from_json="$(jq -c '.redirect_from? // .redirects? // []' <<<"$row")"
   nav_order="$(jq -r '.nav_order? // ""' <<<"$row")"
   parent="$(jq -r '.parent? // ""' <<<"$row")"
-  PROJECT_TITLE="$title" REDIRECT_FROM="$redirect_from_json" NAV_ORDER="$nav_order" PARENT="$parent" \
+  PROJECT_TITLE="$title" REDIRECT_FROM="$redirect_from_json" NAV_ORDER="$nav_order" PARENT="$parent" MOUNT="$mount" \
     python3 "${ROOT}/scripts/ensure_front_matter.py" "$MOUNT_ABS"
   echo "::endgroup::"
 done
+
+# With every source in place, send GitHub links to pages this site has.
+(cd "$ROOT" && python3 scripts/link_imports.py)
 # --- EOF -----------------------------------------------------------------------
