@@ -42,21 +42,11 @@ search:
   # Allow hyphenated terms (e.g., KiCad-Master-Lib)
   tokenizer_separator: /[\s/]+/
   rel_url: true
-  button: true
+  button: false
 enable_copy_code_button: true
 heading_anchors: true
 nav_error_report: true
 aux_links:
-  "Hardware":
-    - "/hardware/"
-  "Firmware & software":
-    - "/software/"
-  "Standard":
-    - "/standard/"
-  "Design tools":
-    - "/design-tools/"
-  "News":
-    - "/posts/"
   "feastorg on GitHub":
     - "https://github.com/feastorg"
 aux_links_new_tab: false

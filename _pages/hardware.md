@@ -28,7 +28,10 @@ Every Slice, Loaf and Grain in the organization, read from each repository's
 {% assign hw = site.data.hardware %}
 {% if hw and hw.boards.size > 0 %}
 
-<p class="hw-meta">{{ hw.total }} boards · generated {{ hw.generated | slice: 0, 10 }}</p>
+{%- assign by_status = hw.boards | group_by: "status" | sort: "size" | reverse %}
+<p class="hw-meta">{{ hw.total }} boards:
+{%- for g in by_status %} {{ g.size }} {{ g.name }}{% unless forloop.last %},{% endunless %}{% endfor %}.
+Updated {{ hw.generated | slice: 0, 10 }}.</p>
 
 <div class="hw-filter" role="group" aria-label="Filter by kind">
   <button type="button" data-kind="all" aria-pressed="true">All <span>{{ hw.total }}</span></button>
@@ -48,10 +51,18 @@ Every Slice, Loaf and Grain in the organization, read from each repository's
 {
   const buttons = [...document.querySelectorAll('.hw-filter button')];
   const cards = [...document.querySelectorAll('#hw-grid .hw-card')];
-  buttons.forEach((btn) => btn.addEventListener('click', () => {
+  const show = (kind) => {
+    const btn = buttons.find((b) => b.dataset.kind === kind) || buttons[0];
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
     cards.forEach((c) => { c.hidden = !(btn.dataset.kind === 'all' || c.dataset.kind === btn.dataset.kind); });
+  };
+  // #slice, #loaf or #grain in the URL opens the page filtered.
+  buttons.forEach((btn) => btn.addEventListener('click', () => {
+    history.replaceState(null, '', btn.dataset.kind === 'all' ? location.pathname : '#' + btn.dataset.kind);
+    show(btn.dataset.kind);
   }));
+  window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+  show(location.hash.slice(1));
 }
 </script>
 

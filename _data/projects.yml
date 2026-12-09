@@ -15,7 +15,7 @@ software:
   - name: linux-wire
     url: /projects/linux-wire/
     summary: Linux-native I²C library that mirrors Arduino's Wire API.
-  - name: ezo-driver
+  - name: EZO Driver
     url: /projects/ezo-driver/
     summary: Library for Atlas Scientific EZO devices.
   - name: dcmotorservo
@@ -29,7 +29,7 @@ software:
     summary: Arduino library for DC motors and steppers on the L298N driver.
 
 tools:
-  - name: KiCad-Master-Lib
+  - name: KiCad Master Lib
     url: /developer-resources/kicad-master-lib/
     summary: Symbols, footprints, 3D models and design blocks for KiCad.
   - name: pkidl

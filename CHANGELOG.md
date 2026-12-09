@@ -36,10 +36,12 @@ The format follows the spirit of Keep a Changelog, with entries grouped under
 
 - The CI build on pull requests runs the hardware generator, as the Pages
   deploy does, so a pull request builds against current data.
-- The navigation is Hardware, Firmware & software, Standard, Design tools and
-  News, also linked in the header. Projects and Developer Resources are gone:
-  `/projects/` redirects to the home page and `/developer-resources/` to
-  `/design-tools/`. History, Site Architecture and Archive moved to the footer.
+- The navigation starts with Hardware, Firmware & software, Standard, Design
+  tools and News. Projects and Developer Resources are gone: `/projects/`
+  redirects to the home page and `/developer-resources/` to `/design-tools/`.
+  History, Site Architecture and Archive moved to the footer.
+- `/hardware/#slice`, `#loaf` and `#grain` open the registry filtered, and
+  cards mark only boards that are not in development.
 
 ### Fixed
 
@@ -52,6 +54,7 @@ The format follows the spirit of Keep a Changelog, with entries grouped under
   the BREADS link in the archive, pointed at pages that do not exist.
 - The home page's "What is FEAST?" section ended mid-sentence, and its list
   and the linked-project titles used emoji that some fonts show as boxes.
+- The footer's copyright line measured 2.2:1 against the dark theme.
 
 ### Removed
 

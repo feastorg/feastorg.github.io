@@ -26,11 +26,11 @@ redirect_from:
   <figure class="home-stack">
     <div class="home-stack__boards">
     {%- for r in hero %}{% assign b = boards | where: "repo", r | first %}{% if b.thumb %}
-      <a href="{{ b.url }}"><img src="{{ b.thumb | relative_url }}" alt="{{ b.repo }}, top of the board"><span>{{ b.name }}</span></a>
+      <a href="{{ b.url }}" title="{{ b.name }}"><img src="{{ b.thumb | relative_url }}" alt="{{ b.name }} ({{ b.repo }}), top of the board"></a>
     {%- endif %}{% endfor %}
     </div>
     <div class="home-stack__loaf"><span>Loaf · backplane</span><span>Slice bus · 10-pin</span><span>CRUMBS messages</span></div>
-    <figcaption>Five Slices as their own CI renders them, drawn on one Loaf.</figcaption>
+    <figcaption>{% for r in hero %}{% assign b = boards | where: "repo", r | first %}{{ b.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}: five Slices as their own CI renders them, drawn on one Loaf.</figcaption>
   </figure>
 </section>
 
@@ -40,16 +40,16 @@ FEAST is in early development. Specifications, hardware, firmware and documentat
 ## A BREAD is built from three kinds of part
 
 <div class="home-kinds">
-  <a href="{{ '/hardware/' | relative_url }}"><strong>Slices <span>{{ slices.size }}</span></strong>Capability modules: sensing, actuation, power, interface. Each is one board with its own firmware, docs and CI.</a>
-  <a href="{{ '/hardware/' | relative_url }}"><strong>Loaves <span>{{ loaves.size }}</span></strong>Backplanes and controllers that hold Slices and carry power and the bus between them.</a>
-  <a href="{{ '/hardware/' | relative_url }}"><strong>Grains <span>{{ grains.size }}</span></strong>Shields, cards and adapters used in or beside a BREAD.</a>
+  <a href="{{ '/hardware/' | relative_url }}#slice"><strong>Slices <span>{{ slices.size }}</span></strong>Capability modules: sensing, actuation, power, interface. Each is one board with its own firmware, docs and CI.</a>
+  <a href="{{ '/hardware/' | relative_url }}#loaf"><strong>Loaves <span>{{ loaves.size }}</span></strong>Backplanes and controllers that hold Slices and carry power and the bus between them.</a>
+  <a href="{{ '/hardware/' | relative_url }}#grain"><strong>Grains <span>{{ grains.size }}</span></strong>Shields, cards and adapters used in or beside a BREAD.</a>
 </div>
 
-## Recently updated hardware
+## Some of the Slices
 
-{%- assign recent = slices | sort: "pushed" | reverse %}
+{%- assign featured = "actuation,sensing,power,interface" | split: "," %}
 <div class="hw-grid">
-{%- for b in recent limit: 8 %}{% include hardware_card.html board=b %}{% endfor %}
+{%- for cat in featured %}{% assign in_cat = slices | where: "category", cat %}{% for b in in_cat limit: 2 %}{% include hardware_card.html board=b %}{% endfor %}{% endfor %}
 </div>
 
 [All {{ boards.size }} boards]({{ '/hardware/' | relative_url }})

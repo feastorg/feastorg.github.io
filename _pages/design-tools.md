@@ -4,6 +4,7 @@ title: Design tools
 permalink: /design-tools/
 nav_order: 5
 has_children: true
+has_toc: false
 redirect_from:
   - /developer-resources/
 ---

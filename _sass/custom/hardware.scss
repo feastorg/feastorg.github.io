@@ -1,7 +1,7 @@
 // ── Hardware registry (/hardware/) ───────────────────────────────────────────
 // Built on the theme's variables, so the dark stylesheet gets its own colours.
 
-.hw-meta { color: $feast-text-muted; font-size: 0.875rem; }
+.hw-meta { color: rgba($body-text-color, 0.78); font-size: 0.875rem; }
 
 .hw-filter {
   display: flex;
@@ -65,7 +65,7 @@
 
 .hw-card__img img { max-height: 100%; width: 100%; object-fit: contain; }
 
-.hw-card__none { color: $feast-text-muted; font-size: 0.875rem; }
+.hw-card__none { color: rgba($body-text-color, 0.78); font-size: 0.875rem; }
 
 .hw-card__body {
   display: flex;
@@ -78,7 +78,7 @@
 .hw-card__repo, .hw-card__facts {
   font-family: $mono-font-family;
   font-size: 0.75rem;
-  color: $feast-text-muted;
+  color: rgba($body-text-color, 0.78);
 }
 
 .hw-card__name { color: $body-heading-color; line-height: 1.3; }
