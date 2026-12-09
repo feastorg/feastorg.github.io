@@ -16,10 +16,11 @@ $body-text-color: $feast-primary-400;
 $body-heading-color: $feast-primary-200;
 
 // ── Links and accents ─────────────────────────────────────────────────────────
-// CHANGED: Use feast primary for links (brand consistency)
-$link-color: $feast-primary-100;
-// CHANGED: Use feast accent for primary buttons (call-to-action)
-$btn-primary-color: $feast-accent-100;
+// CHANGED: Feast primary, darkened to reach 4.5:1 on white and on the sidebar
+$link-color: darken($feast-primary-100, 5%);
+// CHANGED: Feast navy, so white text reaches 4.5:1 on every gradient stop, and
+// the button is blue in both themes (the dark theme keeps its own blue)
+$btn-primary-color: $feast-primary-200;
 
 // ── UI surfaces ───────────────────────────────────────────────────────────────
 // CHANGED: Use feast surface for sidebar (cleaner, warmer)
@@ -34,8 +35,8 @@ $feedback-color: darken($feast-surface, 3%);
 // DEFAULT: $search-background-color: $white;
 // CHANGED: Use feast muted text for search preview (hierarchy)
 $search-result-preview-color: $feast-text-muted;
-// CHANGED: Use feast muted text for nav children (hierarchy)
-$nav-child-link-color: $feast-text-muted;
+// CHANGED: Feast muted text, darkened to reach 4.5:1 on the sidebar
+$nav-child-link-color: darken($feast-text-muted, 2%);
 
 // ── Borders and structure ─────────────────────────────────────────────────────
 // CHANGED: Use feast border for cleaner structure
