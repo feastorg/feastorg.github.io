@@ -38,3 +38,11 @@
 .board-files li { padding: 0.35rem 0; border-top: 1px solid $border-color; }
 
 .board-files span { margin-left: 0.5rem; font-family: $mono-font-family; font-size: 0.75rem; color: rgba($body-text-color, 0.78); }
+
+.main-content .board-docs { padding-left: 0; }
+
+.main-content .board-docs > li::before { content: none; }
+
+.board-docs li { padding: 0.4rem 0; border-top: 1px solid $border-color; }
+
+.board-docs span { display: block; font-size: 0.85rem; color: rgba($body-text-color, 0.78); }

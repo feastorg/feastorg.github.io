@@ -1,0 +1,13 @@
+---
+layout: default
+---
+{%- assign b = site.data.hardware.boards | where: "repo", page.board | first -%}
+<p class="board-crumbs"><a href="{{ '/hardware/' | relative_url }}">Hardware</a> / <a href="{{ b.url | default: '/hardware/' | relative_url }}">{{ b.name | default: page.board }}</a></p>
+
+{% unless content contains "<h1" %}<h1>{{ page.doc_title | default: page.title }}</h1>{% endunless %}
+{{ content }}
+
+<hr>
+<h2 id="board-docs">{{ b.name | default: page.board }}</h2>
+<p><a href="{{ b.url | default: '/hardware/' | relative_url }}">The board page</a> has its renders, specifications, design files and case. Its documentation:</p>
+{% include board_docs_list.html repo=page.board current=page.url %}

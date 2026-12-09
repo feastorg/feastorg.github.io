@@ -1,0 +1,22 @@
+{%- comment %}
+  A board's imported docs pages, top level and folder pages only, in reading
+  order. include.repo: the board; include.current: the page being shown.
+{%- endcomment %}
+{%- assign docs = site.pages | where: "board", include.repo %}
+{%- assign ranks = "architecture|firmware|hardware-revisions|testing|bench|components|application-notes|changelog|*" | split: "|" %}
+{%- assign done = "" %}
+<ul class="board-docs">
+{%- for rank in ranks %}
+{%- for d in docs %}
+  {%- assign parts = d.url | split: "/" %}
+  {%- if parts.size != 4 %}{% continue %}{% endif %}
+  {%- assign key = "|" | append: d.url | append: "|" %}
+  {%- if done contains key %}{% continue %}{% endif %}
+  {%- assign slug = parts.last %}
+  {%- if rank == "*" or slug == rank or slug contains rank %}
+  {%- assign done = done | append: key %}
+  <li>{% if d.url == include.current %}<strong>{{ d.doc_title | default: d.title }}</strong>{% else %}<a href="{{ d.url | relative_url }}">{{ d.doc_title | default: d.title }}</a>{% endif %}{% if d.description %}<span>{{ d.description }}</span>{% endif %}</li>
+  {%- endif %}
+{%- endfor %}
+{%- endfor %}
+</ul>

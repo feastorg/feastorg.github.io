@@ -68,8 +68,11 @@ layout: default
 </ul>
 {%- endif %}
 
-<h2 id="more">More</h2>
-<ul>
-  {%- if b.site %}<li><a href="{{ b.site }}">The board's documentation</a>: architecture, firmware, revisions, testing and bench records.</li>{% endif %}
-  <li><a href="{{ b.github }}">Repository</a>: the KiCad project{% if b.kind == "slice" %}, firmware{% endif %} and manifest.</li>
-</ul>
+{%- assign docs = site.pages | where: "board", b.repo %}
+{%- if docs.size > 0 %}
+<h2 id="documentation">Documentation</h2>
+{% include board_docs_list.html repo=b.repo current=page.url %}
+{%- endif %}
+
+<h2 id="repository">Repository</h2>
+<p><a href="{{ b.github }}">{{ b.repo }}</a> holds the KiCad project{% if b.kind == "slice" %}, the firmware{% endif %} and the manifest.</p>

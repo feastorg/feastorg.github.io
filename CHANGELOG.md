@@ -15,6 +15,12 @@ The format follows the spirit of Keep a Changelog, with entries grouped under
 
 ### Added
 
+- Each board's own documentation (architecture, firmware, revisions,
+  testing, bench records, changelog) is imported from its `docs/` by
+  `scripts/import_board_docs.py` and published under its board page, listed
+  there in reading order. Board docs keep out of the sidebar, link back to
+  their board, and are searchable as "<board> · <page>". Datasheets and other
+  PDFs, archives and office files stay on GitHub.
 - A page for every board at `/hardware/<repo>/`, generated from its manifest
   by `_plugins/board_pages.rb`: both renders, the specifications the manifest
   fills, the KiBot outputs the board publishes, its printed case where its CI

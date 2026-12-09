@@ -104,6 +104,11 @@ defaults:
       render_with_liquid: false
       nav_exclude: false
   - scope:
+      path: "hardware/**"
+    values:
+      # Board docs, imported from each board's docs/: written for GitHub.
+      render_with_liquid: false
+  - scope:
       path: "projects/**"
     values:
       layout: "default"
