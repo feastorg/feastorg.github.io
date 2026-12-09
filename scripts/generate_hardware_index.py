@@ -178,6 +178,7 @@ def entry(s: requests.Session, kind: str, repo: dict, m: dict) -> dict:
         "site": site,
         "url": f"/hardware/{repo['name']}/",
         "github": repo["html_url"],
+        "ref": ref,
     }
 
 

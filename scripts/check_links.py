@@ -3,9 +3,9 @@
 Check that every internal link and image in the built site resolves.
 
 A broken link on a page this repository writes fails the check. One on a page
-imported from another repository (a mount in _data/sources.json) is reported
-as a warning: that repository owns the fix, and one typo there should not stop
-this site from deploying.
+imported from another repository (a mount in _data/sources.json, or a board's
+docs under hardware/<repo>/) is reported as a warning: that repository owns
+the fix, and one typo there should not stop this site from deploying.
 
 Usage:
     check_links.py [site_dir]     (default: _site)
@@ -51,7 +51,10 @@ def main() -> int:
 
     errors = warnings = 0
     for page, urls in broken.items():
-        imported = any(page.startswith(m) for m in mounts)
+        # Board docs under hardware/<repo>/ are imported too; the board page
+        # itself, hardware/<repo>/index.html, is this site's.
+        board_doc = page.startswith("hardware/") and page.count("/") >= 3
+        imported = board_doc or any(page.startswith(m) for m in mounts)
         level = "warning" if imported else "error"
         for url in sorted(set(urls)):
             print(f"::{level} title=Broken link::{page}: {url}")

@@ -47,6 +47,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Import board docs
+        run: python3 scripts/import_board_docs.py
+
       - name: Generate linked project stubs
         run: python3 scripts/generate_linked_redirects.py
 
