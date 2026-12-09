@@ -10,7 +10,7 @@ nav_order: 1
 
 Currently, FEAST defines several **functional implementation domains** to organize its architecture and development. These domains include:
 
-- [BREADS](/projects/breads/)
+- [BREADS](/projects/bread-infra/)
 
   **Broadly Expandable and Reconfigurable Data Acquisition and Automation Device Standard** or _"breads"_ encompasses the hardware domain. It defines the electromechanical specifications for compatible hardware. Implementations include: SLICE function cards CRUST interface bridges, and LOAF controllers & backplanes.
 
