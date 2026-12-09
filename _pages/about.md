@@ -2,7 +2,7 @@
 layout: page
 title: About
 permalink: /about/
-nav_order: 2
+nav_order: 7
 ---
 
 feastorg (Flexible and Expandable Automation System Technology Organization) is an open-source initiative dedicated to creating modular, scalable automation solutions. Our mission is to develop and maintain standardized frameworks that enable seamless integration of hardware, firmware, and software components in automation systems.

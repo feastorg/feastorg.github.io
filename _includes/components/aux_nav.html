@@ -3,7 +3,8 @@
     {% for link in site.aux_links %}
       {% assign is_github_link = link.last contains "github.com" %}
       <li class="aux-nav-list-item">
-        <a href="{{ link.last }}" class="feast-aux-link{% if is_github_link %} feast-aux-link--icon feast-aux-link--github{% endif %}"
+      {% assign href = link.last | join: "" %}
+        <a href="{% if href contains '://' %}{{ href }}{% else %}{{ href | relative_url }}{% endif %}" class="feast-aux-link{% if is_github_link %} feast-aux-link--icon feast-aux-link--github{% endif %}"
           {% if site.aux_links_new_tab %}
           target="_blank" rel="noopener noreferrer"
           {% endif %}

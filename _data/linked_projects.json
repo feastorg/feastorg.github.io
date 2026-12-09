@@ -2,12 +2,12 @@
     "linked_projects": [
         {
             "name": "KiCad-Simulation-Examples",
-            "title": "🔗 KiCad Sim Examples",
+            "title": "KiCad-Simulation-Examples",
             "url": "/KiCad-Simulation-Examples/"
         },
         {
             "name": "KNEEAD",
-            "title": "🔗 KNEEAD",
+            "title": "KNEEAD",
             "url": "/KNEEAD/"
         }
     ]

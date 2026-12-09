@@ -1,8 +1,6 @@
 ---
 layout: default
 title: Hardware
-parent: Projects
-nav_order: 1
 permalink: /hardware/
 redirect_from:
   - /slices/
@@ -19,6 +17,7 @@ redirect_from:
   - /grains/card/
   - /grains/adapter/
   - /grains/module/
+nav_order: 2
 ---
 
 # Hardware

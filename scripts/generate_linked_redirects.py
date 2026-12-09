@@ -95,7 +95,7 @@ def main() -> None:
             [
                 "layout: redirect",
                 f"title: {yaml_string(title)}",
-                f'parent: {yaml_string("Projects")}',
+                f'parent: {yaml_string("Design tools")}',
                 f"nav_order: {100 + index}",
                 f"redirect_to: {yaml_string(url)}",
             ]

@@ -47,6 +47,16 @@ enable_copy_code_button: true
 heading_anchors: true
 nav_error_report: true
 aux_links:
+  "Hardware":
+    - "/hardware/"
+  "Firmware & software":
+    - "/software/"
+  "Standard":
+    - "/standard/"
+  "Design tools":
+    - "/design-tools/"
+  "News":
+    - "/posts/"
   "feastorg on GitHub":
     - "https://github.com/feastorg"
 aux_links_new_tab: false
@@ -95,13 +105,11 @@ defaults:
       path: "developer-resources/**"
     values:
       layout: "default"
-      parent: "Developer Resources"
       nav_exclude: false
   - scope:
       path: "projects/**"
     values:
       layout: "default"
-      parent: "Projects"
       nav_exclude: false
 
 callouts_level: quiet # or loud

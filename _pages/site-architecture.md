@@ -3,6 +3,7 @@ layout: page
 title: Site Architecture
 permalink: /site-architecture/
 nav_order: 12
+nav_exclude: true
 ---
 
 ## Overview
