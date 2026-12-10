@@ -5,6 +5,7 @@ nav_order: 1
 description: "FEAST is an open framework of hardware, firmware and software for modular automation, built around BREAD: Slices on a shared bus."
 redirect_from:
   - /projects/
+  - /roadmap/
 ---
 
 {%- assign hw = site.data.hardware -%}

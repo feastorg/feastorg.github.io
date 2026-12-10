@@ -80,18 +80,6 @@ defaults:
     values:
       layout: "post"
   - scope:
-      path: "getting-started"
-      type: "pages"
-    values:
-      layout: "default"
-      parent: "Getting Started"
-  - scope:
-      path: "usage"
-      type: "pages"
-    values:
-      layout: "default"
-      parent: "Usage"
-  - scope:
       path: "**/README.md"
     values:
       nav_exclude: true

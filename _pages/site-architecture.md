@@ -20,7 +20,6 @@ feastorg uses a hybrid Jekyll architecture that combines automated content impor
 ### Hub Repository Structure
 
 - **`_pages/`**: Hand-maintained core documentation
-- **`getting-started/`, `usage/`**: Organized guide collections
 - **`_posts/`**: Project updates and announcements
 - **Auto-imported content**: collection of repositories via `_data/sources.json`
 
