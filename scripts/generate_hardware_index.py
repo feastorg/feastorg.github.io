@@ -30,6 +30,8 @@ try:
     import requests
     import yaml
     from PIL import Image
+    from requests.adapters import HTTPAdapter
+    from urllib3.util.retry import Retry
 except ImportError as e:
     sys.exit(f"Error: {e.name} not installed. Run: pip install requests pyyaml pillow")
 
@@ -53,8 +55,30 @@ CATEGORY_ORDER = [
 ]
 
 
+def retrying(s: requests.Session) -> requests.Session:
+    """Retry a dropped connection, 429 or 5xx up to 4 times, backing off 1-8 s.
+
+    One reset from raw.githubusercontent.com otherwise fails the whole build, and
+    in docs_site would silently drop a board's site from the hub.
+    """
+    retry = Retry(
+        total=4,
+        backoff_factor=1,
+        status_forcelist=(429, 500, 502, 503, 504),
+        allowed_methods=frozenset({"GET", "HEAD"}),
+        raise_on_status=False,
+    )
+    adapter = HTTPAdapter(max_retries=retry)
+    s.mount("https://", adapter)
+    s.mount("http://", adapter)
+    return s
+
+
+SITES = retrying(requests.Session())  # board Pages sites; no GitHub API headers
+
+
 def session() -> requests.Session:
-    s = requests.Session()
+    s = retrying(requests.Session())
     s.headers.update({"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
     token = os.environ.get("GITHUB_TOKEN")
     if token:
@@ -93,7 +117,7 @@ def docs_site(repo: str) -> str | None:
     """The repo's own Pages site, if it serves."""
     site = f"https://feastorg.github.io/{repo}/"
     try:
-        if requests.head(site, allow_redirects=True, timeout=20).status_code == 200:
+        if SITES.head(site, allow_redirects=True, timeout=20).status_code == 200:
             return site
     except requests.RequestException:
         pass
@@ -112,7 +136,7 @@ def site_manifest(site: str | None) -> dict | None:
     if not site:
         return None
     try:
-        r = requests.get(f"{site}outputs.json", timeout=20)
+        r = SITES.get(f"{site}outputs.json", timeout=20)
         return r.json() if r.status_code == 200 else None
     except (requests.RequestException, ValueError):
         return None
@@ -125,7 +149,7 @@ def renders(s: requests.Session, repo: str, ref: str, site: str | None, manifest
     for side in ("top", "bottom"):
         name = f"renders/board_{side}.png"
         if site and name in published:
-            r = requests.get(f"{site}{name}", timeout=30)
+            r = SITES.get(f"{site}{name}", timeout=30)
         else:
             r = raw(s, repo, ref, RENDER.format(side=side))
         if r.status_code != 200:
@@ -160,7 +184,7 @@ def case_parts(site: str | None, manifest: dict | None) -> list[dict]:
     if manifest is not None:
         return [{"part": p, "url": f"{site}case/{p}.stl"} for p in manifest.get("case") or []]
     try:
-        r = requests.get(f"{site}case/case.json", timeout=20)
+        r = SITES.get(f"{site}case/case.json", timeout=20)
         if r.status_code != 200:
             return []
         return [{"part": p, "url": f"{site}case/{p}.stl"} for p in (r.json().get("case") or [])]
