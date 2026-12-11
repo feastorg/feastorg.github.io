@@ -17,7 +17,7 @@ its repository onto this site.
 | [Hardware](/hardware/) | One repository per board: its KiCad project, its documentation and, where it has any yet, its firmware | Slices such as Slice_DCMT and Slice_RLHT; the Loaf Loaf_x004; the Grains can-nano-shield, can-nano-shield-fieldbus and stepper_card |
 | [Standard](/standard/) | The BREADS specifications, the [RFCs](/projects/bread-rfcs/) that change them, the manifest schemas, and the board templates and CI | bread-infra |
 | [Firmware & software](/software/) | The bus protocol, the shared Slice firmware, device libraries and the host side | CRUMBS and bread-crumbs-contracts; bread-slice-core; dcmotorservo, lmd18200, l298n and ezo-driver; linux-wire |
-| [Design tools](/design-tools/) | KiCad libraries, mechanical parts, kits and conventions | KiCad-Master-Lib; bread-mechanical; pkidl, protokit and nano-dev-boards; KNEEAD and KiCad-Simulation-Examples |
+| [Design tools](/design-tools/) | KiCad libraries, mechanical parts, kits and conventions | KiCad-Master-Lib; bread-mechanical; pkidl, protokit and nano-dev-boards; KNEEAD, KiCad-Simulation-Examples and KiCad-RPi-HAT |
 | This site | The hub you are reading | feastorg.github.io |
 | [History](/history/) | Earlier generations of BREAD, archived | Loaf_x008, Ctrl_ESPT, BUTTER and BREAD-Local-Software |
 

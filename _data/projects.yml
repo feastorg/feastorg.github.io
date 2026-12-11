@@ -50,3 +50,6 @@ tools:
   - name: KiCad-Simulation-Examples
     url: https://feastorg.github.io/KiCad-Simulation-Examples/
     summary: KiCad schematics ready to simulate, with their SPICE models.
+  - name: KiCad-RPi-HAT
+    url: https://feastorg.github.io/KiCad-RPi-HAT/
+    summary: KiCad 10 templates for a Raspberry Pi HAT+, with the ID EEPROM placed and routed.

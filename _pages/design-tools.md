@@ -11,7 +11,7 @@ redirect_from:
 
 # Design tools
 
-The libraries, kits and references the boards are made with. KNEEAD and
-KiCad-Simulation-Examples have sites of their own.
+The libraries, kits and references the boards are made with. KNEEAD,
+KiCad-Simulation-Examples and KiCad-RPi-HAT have sites of their own.
 
 {% include project_list.html projects=site.data.projects.tools %}
