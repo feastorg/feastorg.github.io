@@ -13,29 +13,29 @@ its repository onto this site.
 ## How the organization is structured
 
 ```mermaid
-flowchart TB
+flowchart LR
   feast["FEAST<br/>github.com/feastorg"]
   subgraph hw["Hardware: one repository per board"]
-    direction TB
+    direction LR
     slices["Slices<br/>Slice_DCMT, Slice_RLHT, ..."]
     loaves["Loaves<br/>Loaf_x004"]
-    grains["Grains<br/>can-nano-shield, can-nano-shield-fieldbus,<br/>stepper_card"]
+    grains["Grains<br/>can-nano-shield,<br/>can-nano-shield-fieldbus,<br/>stepper_card"]
   end
   subgraph std["Standard: bread-infra"]
-    direction TB
-    specs["BREADS specifications"]
+    direction LR
+    specs["BREADS<br/>specifications"]
     rfcs["RFCs"]
-    ci["Manifest schemas,<br/>board templates and CI"]
+    ci["Manifest schemas,<br/>templates and CI"]
   end
   subgraph sw["Firmware & software"]
-    direction TB
-    proto["Bus protocol<br/>CRUMBS, bread-crumbs-contracts"]
+    direction LR
+    proto["Bus protocol<br/>CRUMBS,<br/>bread-crumbs-contracts"]
     core["Shared Slice firmware<br/>bread-slice-core"]
     drivers["Device libraries<br/>dcmotorservo, lmd18200,<br/>l298n, ezo-driver"]
     host["Host side<br/>linux-wire"]
   end
   subgraph tools["Design tools"]
-    direction TB
+    direction LR
     kml["KiCad-Master-Lib"]
     mech["bread-mechanical"]
     kits["pkidl, protokit,<br/>nano-dev-boards"]
