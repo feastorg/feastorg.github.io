@@ -9,6 +9,11 @@
             "name": "KNEEAD",
             "title": "KNEEAD",
             "url": "/KNEEAD/"
+        },
+        {
+            "name": "KiCad-RPi-HAT",
+            "title": "KiCad-RPi-HAT",
+            "url": "/KiCad-RPi-HAT/"
         }
     ]
 }
