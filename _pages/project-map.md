@@ -12,53 +12,19 @@ its repository onto this site.
 
 ## How the organization is structured
 
-```mermaid
-flowchart LR
-  feast["FEAST<br/>github.com/feastorg"]
-  subgraph hw["Hardware: one repository per board"]
-    direction LR
-    slices["Slices<br/>Slice_DCMT, Slice_RLHT, ..."]
-    loaves["Loaves<br/>Loaf_x004"]
-    grains["Grains<br/>can-nano-shield,<br/>can-nano-shield-fieldbus,<br/>stepper_card"]
-  end
-  subgraph std["Standard: bread-infra"]
-    direction LR
-    specs["BREADS<br/>specifications"]
-    rfcs["RFCs"]
-    ci["Manifest schemas,<br/>templates and CI"]
-  end
-  subgraph sw["Firmware & software"]
-    direction LR
-    proto["Bus protocol<br/>CRUMBS,<br/>bread-crumbs-contracts"]
-    core["Shared Slice firmware<br/>bread-slice-core"]
-    drivers["Device libraries<br/>dcmotorservo, lmd18200,<br/>l298n, ezo-driver"]
-    host["Host side<br/>linux-wire"]
-  end
-  subgraph tools["Design tools"]
-    direction LR
-    kml["KiCad-Master-Lib"]
-    mech["bread-mechanical"]
-    kits["pkidl, protokit,<br/>nano-dev-boards"]
-    guides["KNEEAD,<br/>KiCad-Simulation-Examples"]
-  end
-  hub["This site<br/>feastorg.github.io"]
-  legacy["Archived<br/>Loaf_x008, Ctrl_ESPT,<br/>BUTTER, BREAD-Local-Software"]
-  feast --> hw & std & sw & tools
-  feast --> hub
-  feast -.-> legacy
-```
+| Group | What it holds | Repositories |
+|---|---|---|
+| [Hardware](/hardware/) | One repository per board: its KiCad project, its documentation and, where it has any yet, its firmware | Slices such as Slice_DCMT and Slice_RLHT; the Loaf Loaf_x004; the Grains can-nano-shield, can-nano-shield-fieldbus and stepper_card |
+| [Standard](/standard/) | The BREADS specifications, the [RFCs](/projects/bread-rfcs/) that change them, the manifest schemas, and the board templates and CI | bread-infra |
+| [Firmware & software](/software/) | The bus protocol, the shared Slice firmware, device libraries and the host side | CRUMBS and bread-crumbs-contracts; bread-slice-core; dcmotorservo, lmd18200, l298n and ezo-driver; linux-wire |
+| [Design tools](/design-tools/) | KiCad libraries, mechanical parts, kits and conventions | KiCad-Master-Lib; bread-mechanical; pkidl, protokit and nano-dev-boards; KNEEAD and KiCad-Simulation-Examples |
+| This site | The hub you are reading | feastorg.github.io |
+| [History](/history/) | Earlier generations of BREAD, archived | Loaf_x008, Ctrl_ESPT, BUTTER and BREAD-Local-Software |
 
-Each board is its own repository, holding its KiCad project, its documentation
-and, where it has any yet, its firmware. [Hardware](/hardware/) lists them all.
-[bread-infra](https://github.com/feastorg/bread-infra) holds what the boards
-share: the [BREADS specifications](/standard/), the [RFCs](/projects/bread-rfcs/)
-that change them, the schemas every board's manifest is checked against, and the
-CI the boards run. A change to the standard starts as an RFC; once accepted, its
-text moves into the specifications, and each board adopts it by moving to a newer
-bread-infra release. The libraries are listed under
-[Firmware & software](/software/), and the tools under
-[Design tools](/design-tools/). The archived repositories are earlier
-generations of BREAD; see its [history](/history/).
+A change to the standard starts as an RFC in
+[bread-infra](https://github.com/feastorg/bread-infra). Once accepted, its text
+moves into the specifications, and each board adopts it by moving to a newer
+bread-infra release.
 
 ## How the firmware fits together
 
