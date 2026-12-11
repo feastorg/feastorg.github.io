@@ -28,7 +28,7 @@
     try {
       window.localStorage.removeItem(STORAGE_KEY);
     } catch (error) {
-      // Ignore storage failures (private browsing, blocked storage, etc.)
+      /* Ignore storage failures (private browsing, blocked storage, etc.) */
     }
   }
 
@@ -36,7 +36,7 @@
     try {
       window.localStorage.setItem(STORAGE_KEY, preference);
     } catch (error) {
-      // Ignore storage failures (private browsing, blocked storage, etc.)
+      /* Ignore storage failures (private browsing, blocked storage, etc.) */
     }
   }
 
