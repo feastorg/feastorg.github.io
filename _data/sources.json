@@ -126,24 +126,6 @@
             ]
         },
         {
-            "name": "nano-dev-boards",
-            "title": "nano-dev-boards",
-            "repo": "feastorg/nano-dev-boards",
-            "ref": "main",
-            "subdir": "docs",
-            "parent": "Design tools",
-            "mount": "projects/nano-dev-boards",
-            "nav_order": 11,
-            "redirect_from": [
-                "/nano-dev-boards/",
-                "/nano-dev-boards"
-            ],
-            "exclude": [
-                "**/*.xcf",
-                "**/TODO.md"
-            ]
-        },
-        {
             "name": "ezo-driver",
             "title": "EZO Driver",
             "repo": "feastorg/ezo-driver",
