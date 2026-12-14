@@ -14,6 +14,10 @@ Output:
     _data/hardware.json
     assets/thumbs/<repo>.webp   from the repo's docs/assets/boards/board_top.png
     assets/boards/<repo>-top.webp and -bottom.webp, larger, for the board page
+
+A board whose repo cannot publish its own outputs keeps them in
+assets/archived-boards/<repo>/, listed in an outputs.json shaped like a board
+site's. They fill in only what the board's site and repo leave empty.
 """
 
 from __future__ import annotations
@@ -43,6 +47,7 @@ THUMB_PX = 480
 BOARDS = Path("assets/boards")
 BOARD_PX = 900
 RENDER = "docs/assets/boards/board_{side}.png"
+HOSTED = Path("assets/archived-boards")
 KIBOT_INDEX = "docs/kibot/index.md"
 OUTPUT_LINK = re.compile(r"^- \[([^\]]+)\]\(\./([^)\s]+)\)", re.M)
 
@@ -152,16 +157,34 @@ def renders(s: requests.Session, repo: str, ref: str, site: str | None, manifest
             r = SITES.get(f"{site}{name}", timeout=30)
         else:
             r = raw(s, repo, ref, RENDER.format(side=side))
-        if r.status_code != 200:
-            continue
-        try:
-            im = Image.open(io.BytesIO(r.content)).convert("RGBA")
-        except OSError as e:
-            print(f"  WARN {repo}: unreadable {side} render ({e})", flush=True)
-            continue
-        out[f"render_{side}"] = save_webp(im, BOARD_PX, BOARDS / f"{repo}-{side}.webp")
-        if side == "top":
-            out["thumb"] = save_webp(im, THUMB_PX, THUMBS / f"{repo}.webp")
+        if r.status_code == 200:
+            keep_render(repo, side, io.BytesIO(r.content), out)
+    return out
+
+
+def keep_render(repo: str, side: str, src, out: dict) -> None:
+    try:
+        im = Image.open(src).convert("RGBA")
+    except OSError as e:
+        print(f"  WARN {repo}: unreadable {side} render ({e})", flush=True)
+        return
+    out[f"render_{side}"] = save_webp(im, BOARD_PX, BOARDS / f"{repo}-{side}.webp")
+    if side == "top":
+        out["thumb"] = save_webp(im, THUMB_PX, THUMBS / f"{repo}.webp")
+
+
+def hosted(repo: str) -> dict | None:
+    """The outputs.json this site keeps for a board whose repo cannot publish one."""
+    f = HOSTED / repo / "outputs.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else None
+
+
+def hosted_renders(repo: str, kept: dict) -> dict:
+    out = {"thumb": None, "render_top": None, "render_bottom": None}
+    for side in ("top", "bottom"):
+        name = f"board_{side}.png"
+        if name in (kept.get("renders") or []):
+            keep_render(repo, side, HOSTED / repo / name, out)
     return out
 
 
@@ -198,6 +221,17 @@ def entry(s: requests.Session, kind: str, repo: dict, m: dict) -> dict:
     ref = repo["default_branch"]
     site = docs_site(repo["name"])
     manifest = site_manifest(site)
+    pics = renders(s, repo["name"], ref, site, manifest)
+    files = outputs(s, repo["name"], ref, site, manifest)
+    kept = hosted(repo["name"]) if manifest is None else None
+    extra = {}
+    if kept:
+        folder = f"/{HOSTED.as_posix()}/{repo['name']}/"
+        if not (pics["render_top"] or pics["render_bottom"]):
+            pics = hosted_renders(repo["name"], kept)
+        if not files:
+            files = [{"file": p.rsplit("/", 1)[-1], "url": f"{folder}{p}"} for p in kept.get("outputs") or []]
+            extra["hosted"] = folder
     return {
         "repo": repo["name"],
         "kind": kind,
@@ -217,8 +251,9 @@ def entry(s: requests.Session, kind: str, repo: dict, m: dict) -> dict:
         "schema_version": m.get("schema_version"),
         "archived": repo.get("archived", False),
         "pushed": (repo.get("pushed_at") or "")[:10] or None,
-        **renders(s, repo["name"], ref, site, manifest),
-        "outputs": outputs(s, repo["name"], ref, site, manifest),
+        **pics,
+        "outputs": files,
+        **extra,
         "case": case_parts(site, manifest),
         "site": site,
         "url": f"/hardware/{repo['name']}/",
