@@ -38,9 +38,6 @@ tools:
   - name: protokit
     url: /projects/protokit/
     summary: Protoboards, stripboards and expansion boards with routed footprints.
-  - name: nano-dev-boards
-    url: /projects/nano-dev-boards/
-    summary: Nano-format MCU development boards.
   - name: bread-mechanical
     url: /projects/bread-mechanical/
     summary: Printed Slice cases, Loaf mounts and other mechanical parts.
