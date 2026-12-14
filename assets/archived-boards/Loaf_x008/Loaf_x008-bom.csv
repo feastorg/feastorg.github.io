@@ -1,0 +1,7 @@
+"Refs","Value","Footprint","Qty","DNP"
+"A1","Arduino_Nano_v3.x","Module:Arduino_Nano","1",""
+"C1,C2","10uF_t","Extras:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder","2",""
+"H1-H4","MountingHole","MountingHole:MountingHole_3.2mm_M3_DIN965_Pad","4",""
+"J1-J8","Conn_01x10_Male","Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical","8",""
+"J9","Screw_Terminal_01x02","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal","1",""
+"J10","Conn_01x03_Male","Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical","1",""

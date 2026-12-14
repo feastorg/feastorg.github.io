@@ -1,0 +1,15 @@
+{
+  "repo": "Loaf_x008",
+  "commit": "819e6bcb958451eab68f6f5202121c2bbb9989d7",
+  "built": "2026-12-13",
+  "outputs": [
+    "Schematic.pdf",
+    "PCB.pdf",
+    "Loaf_x008-bom.csv",
+    "Loaf_x008_gerbers.zip"
+  ],
+  "renders": [
+    "board_top.png",
+    "board_bottom.png"
+  ]
+}
