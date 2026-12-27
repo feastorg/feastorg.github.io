@@ -49,12 +49,16 @@ def main() -> int:
             if not resolves(site, page, unquote(parts.path)):
                 broken[page.relative_to(site).as_posix()].append(url)
 
+    kit = Path("_data/protokit.json")
+    items = json.loads(kit.read_text())["items"] if kit.is_file() else []
+    ours = {f"{i['url'].strip('/')}/index.html" for i in items}
+
     errors = warnings = 0
     for page, urls in broken.items():
         # Board docs under hardware/<repo>/ are imported too; the board page
-        # itself, hardware/<repo>/index.html, is this site's.
+        # itself, hardware/<repo>/index.html, is this site's, as is a protokit item's.
         board_doc = page.startswith("hardware/") and page.count("/") >= 3
-        imported = board_doc or any(page.startswith(m) for m in mounts)
+        imported = page not in ours and (board_doc or any(page.startswith(m) for m in mounts))
         level = "warning" if imported else "error"
         for url in sorted(set(urls)):
             print(f"::{level} title=Broken link::{page}: {url}")

@@ -47,6 +47,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Generate protokit's items
+        run: python3 scripts/generate_protokit_items.py
+
       - name: Import board docs
         run: python3 scripts/import_board_docs.py
 
