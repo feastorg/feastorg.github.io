@@ -116,10 +116,6 @@
             "parent": "Design tools",
             "mount": "projects/protokit",
             "nav_order": 10,
-            "redirect_from": [
-                "/protokit/",
-                "/protokit"
-            ],
             "exclude": [
                 "**/*.xcf",
                 "**/TODO.md"

@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{{ content }}
+
+{%- assign kinds = "board:Boards,widget:Widgets" | split: "," %}
+{%- for k in kinds %}
+{%- assign pair = k | split: ":" %}
+{%- assign items = site.data.protokit.items | where: "kind", pair[0] %}
+{%- if items.size > 0 %}
+<h2 id="{{ pair[1] | downcase }}">{{ pair[1] }}</h2>
+<div class="hw-grid">
+{%- for i in items %}
+<a class="hw-card" href="{{ i.url | relative_url }}">
+  <span class="hw-card__img">
+    {%- if i.thumb %}<img loading="lazy" src="{{ i.thumb | relative_url }}" alt="{{ i.name }}, top of the board">{% else %}<span class="hw-card__none">No render</span>{% endif -%}
+  </span>
+  <span class="hw-card__body">
+    <strong class="hw-card__name">{{ i.name }}</strong>
+    <span class="hw-card__summary">{{ i.summary }}</span>
+    <span class="hw-card__facts">{{ i.status }}{% if i.boards.size > 1 %} · {{ i.boards.size }} boards{% endif %}</span>
+  </span>
+</a>
+{%- endfor %}
+</div>
+{%- endif %}
+{%- endfor %}
