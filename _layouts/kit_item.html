@@ -1,0 +1,40 @@
+---
+layout: default
+---
+{%- assign i = page.item -%}
+<p class="board-crumbs"><a href="{{ '/projects/protokit/' | relative_url }}">protokit</a> / {{ i.kind | capitalize }}s</p>
+
+<h1 class="board-title">{{ i.name | escape }} <span class="hw-status hw-status--{{ i.status | escape }}">{{ i.status | escape }}</span></h1>
+<p class="board-summary">{{ i.summary | escape }}</p>
+
+{%- for b in i.boards %}
+{%- if i.boards.size > 1 %}
+<h2 id="{{ b.folder | slugify }}">{{ b.folder | escape }}</h2>
+{%- endif %}
+{%- if b.render_top or b.render_bottom %}
+<div class="board-renders">
+  {%- if b.render_top %}<figure><img{% unless forloop.first %} loading="lazy"{% endunless %} src="{{ b.render_top | relative_url }}" alt="{{ b.name | escape }}, top of the board"><figcaption>Top</figcaption></figure>{% endif %}
+  {%- if b.render_bottom %}<figure><img loading="lazy" src="{{ b.render_bottom | relative_url }}" alt="{{ b.name | escape }}, bottom of the board"><figcaption>Bottom</figcaption></figure>{% endif %}
+</div>
+{%- endif %}
+<ul class="board-files">
+{%- for f in b.files %}
+  <li><a href="{{ f.url | escape }}">{{ f.label | escape }}</a>{% if f.type != "" %} <span>{{ f.type | escape }}</span>{% endif %}</li>
+{%- endfor %}
+</ul>
+{%- endfor %}
+<p class="board-source">Files of release <a href="https://github.com/feastorg/protokit/releases/tag/{{ site.data.protokit.release }}">{{ site.data.protokit.release }}</a>, built in protokit's CI.</p>
+
+<h2 id="licence">Licence and origin</h2>
+<p>{% if i.licence == "NOASSERTION" %}Nobody has stated a licence for this design.{% else %}Licensed under {{ i.licence | escape }}.{% endif %}
+{%- if i.origin.size > 0 %} It derives from {% if i.origin.size > 1 %}these designs, the original first:{% else %}this design:{% endif %}</p>
+<ol>
+{%- for o in i.origin %}
+  <li><a href="{{ o.url | escape }}">{{ o.author | escape }}</a>, {% if o.licence == "NOASSERTION" %}no licence stated{% else %}{{ o.licence | escape }}{% endif %}</li>
+{%- endfor %}
+</ol>
+{%- else %} It is our own design.</p>
+{%- endif %}
+
+<h2 id="repository">Source</h2>
+<p><a href="{{ i.github | escape }}">{{ i.path | escape }}</a> in the protokit repository holds the KiCad project.</p>
