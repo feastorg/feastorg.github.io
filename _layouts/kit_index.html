@@ -13,12 +13,12 @@ layout: default
 {%- for i in items %}
 <a class="hw-card" href="{{ i.url | relative_url }}">
   <span class="hw-card__img">
-    {%- if i.thumb %}<img loading="lazy" src="{{ i.thumb | relative_url }}" alt="{{ i.name }}, top of the board">{% else %}<span class="hw-card__none">No render</span>{% endif -%}
+    {%- if i.thumb %}<img loading="lazy" src="{{ i.thumb | relative_url }}" alt="{{ i.name | escape }}, top of the board">{% else %}<span class="hw-card__none">No render</span>{% endif -%}
   </span>
   <span class="hw-card__body">
-    <strong class="hw-card__name">{{ i.name }}</strong>
-    <span class="hw-card__summary">{{ i.summary }}</span>
-    <span class="hw-card__facts">{{ i.status }}{% if i.boards.size > 1 %} · {{ i.boards.size }} boards{% endif %}</span>
+    <strong class="hw-card__name">{{ i.name | escape }}</strong>
+    <span class="hw-card__summary">{{ i.summary | escape }}</span>
+    <span class="hw-card__facts">{{ i.status | escape }}{% if i.boards.size > 1 %} · {{ i.boards.size }} boards{% endif %}</span>
   </span>
 </a>
 {%- endfor %}

@@ -8,8 +8,9 @@ Usage:
     python3 scripts/generate_protokit_items.py [site]
 
 `site` is the address to read, or a local copy of the site in a folder. If the
-site does not serve both files, this warns and writes nothing, and the build
-goes on without item pages.
+site has neither file (404), this warns and writes nothing, and the build goes on
+without item pages. Any other failure stops the build, so that the site already
+deployed stays up: an outage must not take the item pages down.
 """
 
 from __future__ import annotations
@@ -37,17 +38,22 @@ def read(site: str, path: str) -> bytes | None:
         return f.read_bytes() if f.is_file() else None
     try:
         r = SITES.get(site + path, timeout=30)
-    except requests.RequestException:
-        return None
-    return r.content if r.status_code == 200 else None
+        if r.status_code == 404:
+            return None
+        r.raise_for_status()
+    except requests.RequestException as e:
+        sys.exit(f"Error: {site}{path}: {e}")
+    return r.content
 
 
 def read_json(site: str, path: str) -> dict | None:
     data = read(site, path)
-    try:
-        return json.loads(data) if data is not None else None
-    except ValueError:
+    if data is None:
         return None
+    try:
+        return json.loads(data)
+    except ValueError as e:
+        sys.exit(f"Error: {site}{path} is not JSON: {e}")
 
 
 def files(project: dict, release: str) -> list[dict]:
@@ -67,9 +73,11 @@ def renders(site: str, project: dict, thumb: bool) -> dict:
         side = Path(path).stem.removeprefix("board_")
         data = read(site, path)
         if data is None:
-            print(f"  WARN {path}: listed, and not served", flush=True)
-            continue
-        im = Image.open(io.BytesIO(data)).convert("RGBA")
+            sys.exit(f"Error: {site}{path} is listed in outputs.json, and not there")
+        try:
+            im = Image.open(io.BytesIO(data)).convert("RGBA")
+        except OSError as e:
+            sys.exit(f"Error: {site}{path} is not a readable image: {e}")
         out[f"render_{side}"] = save_webp(im, BOARD_PX, BOARDS / f"protokit-{project['board']}-{side}.webp")
         if thumb and side == "top":
             out["thumb"] = save_webp(im, THUMB_PX, THUMBS / f"protokit-{project['board']}.webp")
@@ -95,15 +103,21 @@ def item(site: str, entry: dict, projects: dict[str, dict], release: str) -> dic
 def main() -> None:
     site = sys.argv[1] if len(sys.argv) > 1 else SITE
     catalog, outputs = read_json(site, "catalog.json"), read_json(site, "outputs.json")
-    if catalog is None or outputs is None:
-        print(f"::warning title=No protokit items::{site} does not serve catalog.json and outputs.json; "
+    if catalog is None and outputs is None:
+        print(f"::warning title=No protokit items::{site} has no catalog.json and no outputs.json; "
               "building without protokit's item pages.")
         OUTPUT.unlink(missing_ok=True)
         return
+    if catalog is None or outputs is None:
+        sys.exit(f"Error: {site} has only one of catalog.json and outputs.json")
     THUMBS.mkdir(parents=True, exist_ok=True)
     BOARDS.mkdir(parents=True, exist_ok=True)
     projects = {p["path"]: p for p in outputs["projects"]}
     release = catalog["release"]
+    wrong = [f"{e['path']}: no boards" for e in catalog["items"] if not e["boards"]]
+    wrong += [f"{b}: not in outputs.json" for e in catalog["items"] for b in e["boards"] if b not in projects]
+    if wrong:
+        sys.exit(f"Error: {site}catalog.json does not match outputs.json:\n" + "\n".join(wrong))
     items = [item(site, e, projects, release) for e in catalog["items"]]
     OUTPUT.write_text(json.dumps({"release": release, "items": items}, indent=2, ensure_ascii=False) + "\n",
                       encoding="utf-8")
